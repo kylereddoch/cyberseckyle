@@ -33,6 +33,8 @@ social:
       {url}
 
       #Drupal #Cybersecurity #MSP
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117706767474502095}, x: {url: https://twitter.com/thecyberseckyle/status/2127467434542051624, buffer_id: 6b0dbe119c86623073ec5f92}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7533233222013620225, buffer_id: 6b0dbe130ed57c27225bc5e0}}
+publishedAt: "2026-11-30T18:18:56.121Z"
 ---
 
 If you closed a Drupal patch ticket after installing the November 18 security release, it is time to open it again. Drupal has since issued a second installer advisory, and a site that looks normal in the administration interface can still have been exposed.
