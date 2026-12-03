@@ -10,7 +10,7 @@ featuredImageAlt: "Official NSA advisory graphic with a shield and padlock above
 featuredImageCaption: 'Official artwork accompanying the NSA’s December 2, 2026 advisory announcement. Credit: <a href="https://www.nsa.gov/Press-Room/Digital-Media-Center/Photo-Gallery/igphoto/2004039411/">National Security Agency</a>.'
 tags: [cybersecurity, cryptography, MSP]
 social:
-  post_to: []
+  post_to: [mastodon, linkedin]
   tags: [Cybersecurity, Cryptography]
   status:
     mastodon: |-
@@ -37,6 +37,8 @@ social:
       {url}
 
       #Cybersecurity #Cryptography
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117723943056867122, buffer_id: 6b11bdcda00cc1d0fe094aa8}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7534332616343441411, buffer_id: 6b11bdf7430632ecb80fe5f5}}
+publishedAt: "2026-12-03T19:04:45Z"
 ---
 
 When the NSA and several of the biggest technology companies all tell us to move faster on encryption, I pay attention. I also want to know what that means for the VPN at work, the phone in someone’s pocket, and the router they bought a few years ago and haven’t thought about since.
