@@ -814,6 +814,19 @@ export default async function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ [`src/${outageImage}`]: outageImage });
   }
 
+  // Keep the PQC article's original structured-data image available with its
+  // page, while leaving the draft artwork out of ordinary production builds.
+  const pqcArticle = fs.readFileSync('src/posts/2026/2026-12-03-post-quantum-cryptography-work-home.md', 'utf8');
+  const pqcMetadata = yaml.load(pqcArticle.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
+  const pqcPreviewRequested = process.env.BUILD_DRAFTS || process.argv.includes('--serve') || process.argv.includes('--watch');
+  const pqcDraftPreview = pqcPreviewRequested && process.env.ELEVENTY_ENV !== 'production';
+  const pqcDate = new Date(pqcMetadata.date);
+  const pqcDateReached = !Number.isNaN(pqcDate.getTime()) && pqcDate <= new Date();
+  if (pqcDraftPreview || (!pqcMetadata.draft && (pqcDateReached || process.env.BUILD_FUTURE))) {
+    const pqcImage = pqcMetadata.featuredImage.replace(/^\//, '');
+    eleventyConfig.addPassthroughCopy({ [`src/${pqcImage}`]: pqcImage });
+  }
+
   // --------------------- general config
   return {
     markdownTemplateEngine: 'njk',
