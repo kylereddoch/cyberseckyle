@@ -13,7 +13,7 @@
     <link>https://www.kylereddoch.me/</link>
     <description>CybersecKyle is the personal site of Kyle Reddoch, a cybersecurity expert and IT professional sharing practical guides, incident lessons, everyday defense tips, and more.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 14:00:00 CST</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 14:43:04 CST</lastBuildDate>
     <atom:link href="https://www.kylereddoch.me/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://www.kylereddoch.me/assets/images/logo.png</url>
@@ -47,7 +47,7 @@
       <title>Already patched Acronis Backup? Check the cPanel plugin build again</title>
       <link>https://www.kylereddoch.me/blog/acronis-backup-hosting-plugin-cve-2026-87887/</link>
       <guid isPermaLink="true">https://www.kylereddoch.me/blog/acronis-backup-hosting-plugin-cve-2026-87887/</guid>
-      <pubDate>Thu, 10 Dec 2026 14:00:00 CST</pubDate>
+      <pubDate>Thu, 10 Dec 2026 14:43:04 CST</pubDate>
       <xhtml:a class="browser-title" href="https://www.kylereddoch.me/blog/acronis-backup-hosting-plugin-cve-2026-87887/">Already patched Acronis Backup? Check the cPanel plugin build again</xhtml:a>
       <xhtml:img class="browser-image" src="https://www.kylereddoch.me/img/uhzRw34LO8-1280.jpeg" alt="Two cPanel release lines show the November 30 hotfix at 1.9.3.1031 and the affected 1.9.4.1022 build." />
       <dc:creator>Kyle Reddoch</dc:creator>
