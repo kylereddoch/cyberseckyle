@@ -755,6 +755,11 @@ export default async function (eleventyConfig) {
       "assets/images/inactive-edr-agents-visibility-exceptions-msp.webp"
   });
 
+  for (const chart of ['acronis-hosting-builds', 'windows-laps-rotation-events']) {
+    const path = `assets/images/${chart}.webp`;
+    eleventyConfig.addPassthroughCopy({ [`src/${path}`]: path });
+  }
+
   eleventyConfig.addPassthroughCopy({
     "src/assets/images/iphone-duo-best-buy-preorder-delayed.jpg":
       "assets/images/iphone-duo-best-buy-preorder-delayed.jpg"
