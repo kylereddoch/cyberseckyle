@@ -749,6 +749,11 @@ export default async function (eleventyConfig) {
     "src/assets/images/drift-hero.png": "assets/images/drift-hero.png"
   });
 
+  // BudgetDenied app sharing and article schema use the original hero URL.
+  eleventyConfig.addPassthroughCopy({
+    "src/assets/images/budget-denied-hero.png": "assets/images/budget-denied-hero.png"
+  });
+
   // Keep the published article's original hero URL available to structured data.
   eleventyConfig.addPassthroughCopy({
     "src/assets/images/inactive-edr-agents-visibility-exceptions-msp.webp":
