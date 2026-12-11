@@ -9,6 +9,7 @@ featuredImage: /assets/images/budget-denied-hero.png
 featuredImageAlt: "BudgetDenied's yellow ticket logo and Underfunded. Well equipped. headline on a charcoal background, with $0. No account. No uploads. beneath."
 featuredImageCaption: 'Official BudgetDenied launch artwork from my <a href="https://budgetdenied.relaybyte.dev/">RelayByte project</a>, using its current ticket logo and yellow-and-charcoal branding.'
 tags: [projects, IT, MSP, cybersecurity, RelayByte]
+publishedAt: 2026-12-11T16:01:26Z
 social:
   post_to: [mastodon, x]
   tags: [IT, MSP, Cybersecurity]
