@@ -27,6 +27,8 @@ social:
       {url}
 
       #WindowsLAPS #Intune
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117768290310871789}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7537170685736128512, buffer_id: 6b1c111d4ecfa2391e1ec6ec}}
+publishedAt: "2026-12-11T15:05:00.105Z"
 ---
 
 Event 10004 looks like the answer when someone asks when a laptop last changed its local administrator password. It has a timestamp, a success message and the right source, Windows LAPS. But a laptop can log 10004 after checking its policy while the existing password is still within its allowed age. Copy that timestamp into a “last rotated” column and a routine policy check becomes a password change nobody observed.
