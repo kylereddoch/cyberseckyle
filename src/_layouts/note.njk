@@ -1,6 +1,7 @@
 ---
 layout: base
 ---
+{% from "partials/site-tag.njk" import siteTag %}
 
 <a href="/notes/" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-3">
   &larr; Back to Notes
@@ -63,7 +64,7 @@ layout: base
       <div class="flex flex-wrap gap-2">
         {% for tag in tags %}
           {% if tag != 'posts' and tag != 'journal' %}
-            <a class="p-category px-3 py-1 text-sm rounded-full hover:opacity-85 transition-opacity" style="background-color: {{ tag | tagColor }}; color: {{ tag | tagTextColor }}" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+            {{ siteTag(tag, 'p-category px-3 py-1 text-sm rounded-full hover:opacity-85 transition-opacity') }}
           {% endif %}
         {% endfor %}
       </div>

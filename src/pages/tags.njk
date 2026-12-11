@@ -10,7 +10,7 @@ excludeFromSearch: true
   <h1 class="text-3xl font-bold mb-6">&#127991;&#65039; Tags</h1>
 
   {% if collections.tagList and collections.tagList.length %}
-    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <ul class="tag-directory grid grid-cols-1 sm:grid-cols-2 gap-3">
       {% for t in collections.tagList %}
         {% set count = 0 %}
         {% for post in collections.homeEntries %}
@@ -19,7 +19,7 @@ excludeFromSearch: true
           {% endif %}
         {% endfor %}
         <li class="border rounded p-3 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800">
-          <a class="font-medium hover:text-blue-600" href="/tags/{{ t | slug }}/">#{{ t }}</a>
+          <a class="site-tag font-medium hover:text-blue-600" href="/tags/{{ t | slug }}/">#{{ t }}</a>
           <span class="text-xs text-gray-500">{{ count }} item{% if count != 1 %}s{% endif %}</span>
         </li>
       {% endfor %}

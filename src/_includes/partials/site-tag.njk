@@ -1,0 +1,8 @@
+{% macro siteTag(tag, classes = '', linked = true) %}
+  {% set colors = '--tag-bg: ' + (tag | tagColor) + '; --tag-ink: ' + (tag | tagTextColor) %}
+  {% if linked %}
+    <a class="site-tag site-tag--colored {{ classes }}" style="{{ colors }}" href="/tags/{{ tag | slug }}/">#{{ tag | escape }}</a>
+  {% else %}
+    <span class="site-tag site-tag--colored {{ classes }}" style="{{ colors }}">#{{ tag | escape }}</span>
+  {% endif %}
+{% endmacro %}

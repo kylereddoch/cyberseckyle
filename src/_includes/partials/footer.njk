@@ -40,6 +40,8 @@
           <li><a class="hover:text-blue-600" href="/slashes/">Slashes</a></li>
           <li><a class="hover:text-blue-600" href="/blog/">Blog</a></li>
           <li><a class="hover:text-blue-600" href="/notes/">Notes</a></li>
+          <li><a class="hover:text-blue-600" href="/now/">Now</a></li>
+          <li><a class="hover:text-blue-600" href="/guestbook/">Guestbook</a></li>
           <li><a class="hover:text-blue-600" href="/projects/">Projects</a></li>
           <li><a class="hover:text-blue-600" href="/apps/">Apps</a></li>
           <li><a class="hover:text-blue-600" href="/donate/">Support</a></li>
@@ -64,10 +66,6 @@
             {% endif %}
           {% endfor %}
         </nav>
-
-        <div class="mb-4">
-          <script src="https://www.makermap.lol/badge/thecyberseckyle.js" async></script>
-        </div>
 
         <div class="mb-4">
           <a href="https://www.buildside.app/go/67d1c9a6b3" rel="me">
@@ -95,8 +93,8 @@
   </div>
 
   <div class="border-t border-gray-200 dark:border-gray-700 bg-black/5 dark:bg-white/5">
-    <div class="container mx-auto max-w-7xl px-4 py-4">
-      <ul class="indie-buttons flex flex-wrap gap-2" role="list">
+    <div class="indie-button-strip px-4 py-4">
+      <ul class="indie-buttons mx-auto flex flex-wrap justify-center gap-2" role="list">
         <li>
           <a href="https://11ty.dev" class="no-indicator">
             <img eleventy:ignore src="/assets/images/buttons/built-with-eleventy.gif" width="88" height="31" alt="Built with Eleventy" loading="lazy" />

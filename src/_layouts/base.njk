@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ meta.lang }}" class="dark scroll-smooth">
+<html lang="{{ meta.lang }}" class="dark scroll-smooth" data-design="after-hours">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +20,9 @@
       (function() {
         try {
           var savedTheme = localStorage.getItem('theme');
-          var useDark = savedTheme ? savedTheme === 'dark' : true;
+          var design = localStorage.getItem('design');
+          if (design === 'classic-mac' || design === 'journal') document.documentElement.dataset.design = design;
+          var useDark = savedTheme ? savedTheme === 'dark' : document.documentElement.dataset.design === 'after-hours';
           document.documentElement.classList.toggle('dark', useDark);
           document.documentElement.classList.toggle('light', !useDark);
           document.documentElement.classList.toggle('system-fonts', localStorage.getItem('systemFonts') === '1');
@@ -65,6 +67,14 @@
     {% set isAbout = url == '/about/' %}
     {% set isContact = url == '/contact/' %}
 
+    <noscript><style>.theme-picker { display: none; }</style></noscript>
+    <div class="theme-picker" role="group" aria-label="Themes">
+      <span>Themes</span>
+      <button type="button" data-design-choice="after-hours" aria-pressed="true">After Hours</button>
+      <button type="button" data-design-choice="journal" aria-pressed="false">Journal</button>
+      <button type="button" data-design-choice="classic-mac" aria-pressed="false">Classic Mac</button>
+    </div>
+
     <header class="bg-[var(--surface)] border-b border-gray-200 dark:border-gray-700">
       <div class="site-header-row container mx-auto max-w-7xl px-4 py-3 flex items-center gap-3">
         <button id="hamburger" class="md:hidden p-2 rounded border border-gray-300 dark:border-gray-600" aria-label="Toggle menu" aria-controls="primary-nav" aria-expanded="false">
@@ -78,13 +88,13 @@
           <span class="site-title text-lg font-semibold tracking-tight">{{ meta.siteName }}</span>
         </a>
 
-        <form class="ml-auto hidden sm:block" role="search" aria-label="Site" action="/search/" method="get">
+        <form class="site-search ml-auto" role="search" aria-label="Site" action="/search/" method="get">
           <label class="sr-only" for="q">Search</label>
           <input
             id="q"
             name="q"
             type="search"
-            placeholder="Search..."
+            placeholder="Search this site"
             class="w-64 rounded border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-500 shadow-sm focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 dark:bg-white dark:text-gray-900 dark:placeholder:text-gray-500"
             autocomplete="off"
           />
@@ -99,28 +109,29 @@
               <button id="font-inc" class="px-2 py-1 border rounded">A+</button>
               <button id="contrast-toggle" class="px-2 py-1 border rounded" aria-pressed="false">Contrast</button>
               <button id="motion-toggle" class="px-2 py-1 border rounded" aria-pressed="false">Reduce motion</button>
-              <button id="font-toggle" type="button" aria-pressed="false" class="px-2 py-1 border rounded hidden md:inline-block">System Fonts</button>
+              <button id="font-toggle" type="button" aria-pressed="false" class="px-2 py-1 border rounded">System Fonts</button>
             </div>
           </div>
         </div>
       </div>
     </header>
 
-    <nav class="bg-[var(--surface)] border-b border-gray-200 dark:border-gray-700">
+    <nav aria-label="Main" class="bg-[var(--surface)] border-b border-gray-200 dark:border-gray-700">
       <div id="primary-nav" class="site-primary-nav container mx-auto max-w-7xl px-4 py-2 hidden md:block">
         <ul class="flex flex-col md:flex-row text-base md:text-sm space-y-3 md:space-y-0 md:space-x-6">
-          <li><a href="/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isHome %}underline font-semibold{% endif %}" {% if isHome %}aria-current="page"{% endif %}>&#127968; Home</a></li>
-          <li><a href="/blog/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isBlog %}underline font-semibold{% endif %}" {% if isBlog %}aria-current="page"{% endif %}>&#9997;&#65039; Blog</a></li>
-          <li><a href="/topics/cybersecurity/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isCybersecurity %}underline font-semibold{% endif %}" {% if isCybersecurity %}aria-current="page"{% endif %}>&#128737;&#65039; Cybersecurity</a></li>
-          <li><a href="/topics/tech-reviews/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isReviews %}underline font-semibold{% endif %}" {% if isReviews %}aria-current="page"{% endif %}>&#11088; Tech Reviews</a></li>
-          <li><a href="/notes/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isNotes %}underline font-semibold{% endif %}" {% if isNotes %}aria-current="page"{% endif %}>&#128221; Notes</a></li>
-          <li><a href="/about/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isAbout %}underline font-semibold{% endif %}" {% if isAbout %}aria-current="page"{% endif %}>&#128075; About</a></li>
-          <li><a href="/contact/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isContact %}underline font-semibold{% endif %}" {% if isContact %}aria-current="page"{% endif %}>&#128172; Contact</a></li>
+          <li><a href="/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isHome %}underline font-semibold{% endif %}" {% if isHome %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="/blog/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isBlog %}underline font-semibold{% endif %}" {% if isBlog %}aria-current="page"{% endif %}>Blog</a></li>
+          <li><a href="/topics/cybersecurity/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isCybersecurity %}underline font-semibold{% endif %}" {% if isCybersecurity %}aria-current="page"{% endif %}>Cybersecurity</a></li>
+          <li><a href="/topics/tech-reviews/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isReviews %}underline font-semibold{% endif %}" {% if isReviews %}aria-current="page"{% endif %}>Tech Reviews</a></li>
+          <li><a href="/notes/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isNotes %}underline font-semibold{% endif %}" {% if isNotes %}aria-current="page"{% endif %}>Notes</a></li>
+          <li><a href="/build/" class="nav-item block py-2" {% if url == '/build/' %}aria-current="page"{% endif %}>Things I build</a></li>
+          <li><a href="/about/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isAbout %}underline font-semibold{% endif %}" {% if isAbout %}aria-current="page"{% endif %}>About</a></li>
+          <li><a href="/contact/" class="nav-item block py-2 text-purple-600 dark:text-purple-400 {% if isContact %}underline font-semibold{% endif %}" {% if isContact %}aria-current="page"{% endif %}>Contact</a></li>
         </ul>
       </div>
     </nav>
 
-    <div class="site-main-shell container mx-auto px-4 py-6 max-w-4xl flex-1">
+    <div class="site-main-shell{% if isHome %} site-home{% endif %} container mx-auto px-4 py-6 max-w-4xl flex-1">
       <main id="main">
         {{ content | safe }}
       </main>
@@ -129,8 +140,6 @@
     {% include "partials/footer.njk" %}
 
     <script src="/assets/starter/main.min.js" defer></script>
-    <script src="/assets/starter/listening.min.js" defer></script>
-    <script src="/assets/starter/watching.min.js" defer></script>
     <script src="/assets/starter/webmentions.min.js" defer></script>
     <script src="/assets/starter/search.min.js" defer></script>
     <script src="https://tinylytics.app/embed/{{ meta.analytics.tinylytics.siteCode }}.js?webring&kudos=%E2%9D%A4%EF%B8%8F" defer></script>

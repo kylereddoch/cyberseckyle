@@ -25,8 +25,6 @@ layout: page
 
 **/interests** - These are the things that I am interested in or excite me.
 
-[/listening](/listening) - Music I have been listening to lately.
-
 [/now](/now) - What I am up to now. I am trying to keep this updated regularly.
 
 [/podroll](/podroll) - List of podcasts that I listen to and enjoy.
@@ -38,5 +36,3 @@ layout: page
 **/usermanual** -
 
 [/uses](/uses) - This is a collection of products and services that work best for me and I recommend.
-
-[/watching](/watching) - Movies and TV shows I have watched, powered by Trakt.

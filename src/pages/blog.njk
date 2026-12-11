@@ -8,6 +8,7 @@ permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
 title: Blog
 description: "Writing from CybersecKyle, including long-form posts and dated /now updates."
 ---
+{% from "partials/site-tag.njk" import siteTag %}
 
 <div class="h-feed mx-auto max-w-3xl">
   <h1 class="p-name text-3xl font-bold mb-6">&#9997;&#65039; Blog</h1>
@@ -48,7 +49,7 @@ description: "Writing from CybersecKyle, including long-form posts and dated /no
           <div class="mt-3 flex flex-wrap gap-2">
             {% for tag in post.data.tags %}
               {% if tag != 'posts' %}
-                <a class="p-category px-2 py-1 rounded text-xs hover:opacity-80 transition-opacity" style="background-color: {{ tag | tagColor }}; color: {{ tag | tagTextColor }}" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+                {{ siteTag(tag, 'p-category px-2 py-1 rounded text-xs hover:opacity-80 transition-opacity') }}
               {% endif %}
             {% endfor %}
           </div>

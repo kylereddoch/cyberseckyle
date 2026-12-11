@@ -36,7 +36,7 @@ I have started working on a couple of native Apple app ideas for iPhone, iPad, a
 
 I also released [EmojiCodec](/projects/emojicodec/), a small VS Code extension that converts emoji between native characters, HTML entities, Unicode escapes, hexadecimal values, and Markdown shortcodes. It started as a tool I wanted for myself, which is usually how my favorite little projects begin.
 
-This site continues to be a project of its own. I have been improving the publishing automation, polishing the RSS feed and dark mode, adding pages for [privacy](/privacy/) and [how I use AI](/ai/), and building a new [/watching page](/watching/) powered by my Trakt history. I still enjoy finding small ways to make the site more useful and more like my own corner of the web.
+This site continues to be a project of its own. I have been improving the publishing automation, polishing the RSS feed and dark mode, adding pages for [privacy](/privacy/) and [how I use AI](/ai/), and building a new watching page powered by my Trakt history. I still enjoy finding small ways to make the site more useful and more like my own corner of the web.
 
 ## Life lately
 

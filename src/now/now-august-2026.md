@@ -51,7 +51,7 @@ The [CybersecKyle Security How-To Series](/tags/cyberseckyle-howto-series/) is s
 
 This site is never really finished, and I am okay with that. Lately I have been improving social sharing, making the newsletter archive feel like a real part of the site, and continuing to clean up the smaller things I notice while publishing.
 
-The [/watching page](/watching/) has also been a source of frustration. Changes around Trakt authentication left it stuck with old data, so I have been untangling that instead of enjoying the simple little page it was supposed to be. Sometimes owning your corner of the web means you also own every weird API change that breaks it.
+The watching page has also been a source of frustration. Changes around Trakt authentication left it stuck with old data, so I have been untangling that instead of enjoying the simple little page it was supposed to be. Sometimes owning your corner of the web means you also own every weird API change that breaks it.
 
 ## Life lately
 

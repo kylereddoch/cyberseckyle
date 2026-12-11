@@ -37,6 +37,7 @@ import {
   showInSitemap,
   tagList
 } from './src/_config/collections.js';
+import {homeHighlights} from './src/_config/home-highlights.js';
 import events from './src/_config/events.js';
 import filters from './src/_config/filters.js';
 import dateFilters from './src/_config/filters/oldpost.js';
@@ -614,13 +615,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPairedShortcode('articleCallout', articleCallout);
   eleventyConfig.addPairedShortcode('articleDetails', articleDetails);
   eleventyConfig.addShortcode('articleSteps', articleSteps);
-  eleventyConfig.addFilter('homeFeature', entries => (entries || []).find(entry =>
-    entry.inputPath.replace(/\\/g, '/').startsWith('./src/posts/') &&
-    !entry.inputPath.replace(/\\/g, '/').includes('/weeklynotes/') &&
-    !entry.inputPath.replace(/\\/g, '/').includes('/journal/') &&
-    (entry.data.featuredImage || entry.data.featured_image)
-  ));
-  eleventyConfig.addFilter('withoutEntry', (entries, url) => (entries || []).filter(entry => entry.url !== url));
+  eleventyConfig.addFilter('homeHighlights', homeHighlights);
   eleventyConfig.addFilter('metaDescription', filters.metaDescription);
   eleventyConfig.addAsyncFilter('feedImage', filters.feedImage);
   eleventyConfig.addFilter('cdata', filters.cdata);
@@ -736,7 +731,8 @@ export default async function (eleventyConfig) {
   });
 
   eleventyConfig.addPassthroughCopy({
-    "src/assets/images/logo.png": "assets/images/logo.png"
+    "src/assets/images/logo.png": "assets/images/logo.png",
+    "src/assets/images/cyberseckyle-logo-square.png": "assets/images/cyberseckyle-logo-square.png"
   });
 
   eleventyConfig.addPassthroughCopy({

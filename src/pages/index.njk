@@ -3,152 +3,90 @@ layout: base
 permalink: /
 title: CybersecKyle
 seoTitle: "Kyle Reddoch - Security, Tech & Life"
-description: "Welcome to CybersecKyle, where Kyle Reddoch writes about cybersecurity, IT life, practical defense, notes from the week, and independent web publishing."
+description: "Kyle Reddoch on IT, cybersecurity, building apps at RelayByte, and life outside of work."
 ---
 
-<div class="h-feed">
-  <div class="home-intro text-center mb-12 py-8">
-    <h1 class="p-name text-4xl font-bold mb-4">Beep...Boop...</h1>
-    <p class="home-intro__welcome p-summary text-2xl text-gray-600 dark:text-gray-400 mb-6">Welcome, I'm Kyle (aka CybersecKyle)!</p>
-    <a class="u-url hidden" href="{{ meta.url }}/"></a>
-
-    <div class="home-intro__body max-w-2xl mx-auto mb-8">
-      <p class="home-intro__summary text-lg leading-relaxed text-gray-700 dark:text-gray-300 mb-6">
-        This is my home on the independent web, where I write about cybersecurity, MSP life, practical IT work, and the occasional tech review. I also keep weekly notes here because not everything worth sharing needs to be a full post.
-      </p>
-
-      <div class="home-intro__topics flex flex-wrap justify-center gap-4 text-sm">
-        <span class="bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-full">&#128737;&#65039; Cybersecurity</span>
-        <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full">&#128736;&#65039; Managed Services</span>
-        <span class="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 px-3 py-1 rounded-full">&#128187; IT</span>
-        <span class="bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 px-3 py-1 rounded-full">&#10024; and More...</span>
+{% set home = collections.homeEntries | homeHighlights(collections.apps, collections.projects) %}
+<div class="h-feed home">
+  <a class="u-url hidden" href="{{ meta.url }}/"></a>
+  <div class="home-bio window">
+    <p class="window-title mac-only"><span>About this Mac user</span></p>
+    <div class="bio-body">
+      <div class="portrait" aria-hidden="true">
+        <img src="/assets/images/mediakitintro.jpeg" alt="" eleventy:widths="512,1024" sizes="510px" loading="lazy" />
       </div>
-    </div>
-
-    <div class="home-intro__actions flex flex-wrap justify-center gap-4">
-      <a href="/about/" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg transition-colors">&#128075; Learn more about me</a>
-      <a href="/feed.xml" class="home-rss-link border border-purple-600 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 px-6 py-2 rounded-lg transition-colors">&#128225; Subscribe via RSS</a>
+      <div>
+        <h1 class="p-name">
+          <span class="hours-only">Hey, I’m Kyle.<span class="beep">Beep...Boop... ▍</span></span>
+          <span class="journal-only">I’m Kyle Reddoch.</span>
+          <span class="mac-only">Beep...Boop... I’m Kyle.</span>
+        </h1>
+        <p class="p-summary">I help small businesses with IT and cybersecurity. I also build apps through <a href="https://relaybyte.dev/">RelayByte</a>, my one-person software studio. This is where I write about both, along with whatever else I’m tinkering with.</p>
+      </div>
     </div>
   </div>
 
-  <section class="home-latest mb-10">
-    <div class="mb-6">
-      <h2 class="text-2xl font-semibold">&#9997;&#65039; Latest from around the site</h2>
-    </div>
-
-    {% set recent = collections.homeEntries | default([]) %}
-    {% set featured = recent | homeFeature %}
-    {% set recentLimit = 5 %}
-    {% if recent | length > 0 %}
-      {% if featured %}
-        {% set recentLimit = 4 %}
-        <article class="h-entry home-feature">
-          <div class="home-feature__image">
-            <img class="u-photo" src="{{ featured.data.featuredImage or featured.data.featured_image }}" alt="{{ featured.data.featuredImageAlt or featured.data.featured_image_alt or '' }}" eleventy:widths="360,540,768" sizes="(max-width: 42rem) calc(100vw - 2rem), 22rem" loading="lazy" />
-          </div>
-          <div class="home-feature__body">
-            {% if featured.data.tags and ('reviews' in featured.data.tags) %}
-              <span class="entry-type-badge">
-                <span class="entry-type-badge__icon" aria-hidden="true">&#11088;</span>
-                <span class="entry-type-badge__label">Tech Review</span>
-              </span>
-            {% else %}
-              <p class="home-feature__eyebrow">Latest article</p>
-            {% endif %}
-            <time class="dt-published home-entry__date" datetime="{{ featured | publishedDate | htmlDateString }}">{{ featured | publishedDate | readableDate }}</time>
-            <h3 class="p-name"><a class="u-url" href="{{ featured.url }}">{{ featured.data.title }}</a></h3>
-            {% if featured.data.description %}<p class="p-summary">{{ featured.data.description }}</p>{% endif %}
-            <a class="home-feature__read" href="{{ featured.url }}" aria-label="Read the article: {{ featured.data.title | escape }}">Read the article <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-      {% endif %}
-      <div class="home-entry-list">
-        {% for entry in recent | withoutEntry(featured.url) | head(recentLimit) %}
-          {% set publishedDate = entry | publishedDate %}
-          {% set entryType = entry.data.contentType or 'post' %}
-          {% if entry.data.contentType == 'now' %}
-            {% set entryType = 'now' %}
-          {% endif %}
-          {% if entryType == 'note' %}
-            {% set entryIcon = '&#128221;' %}
-            {% set entryLabel = 'Note' %}
-          {% elseif entryType == 'journal' %}
-            {% set entryIcon = '&#128214;' %}
-            {% set entryLabel = 'Journal' %}
-          {% elseif entryType == 'now' %}
-            {% set entryIcon = '&#128205;' %}
-            {% set entryLabel = 'Now' %}
-          {% elseif entry.data.tags and ('reviews' in entry.data.tags) %}
-            {% set entryIcon = '&#11088;' %}
-            {% set entryLabel = 'Tech Review' %}
-          {% else %}
-            {% set entryIcon = '&#9997;&#65039;' %}
-            {% set entryLabel = 'Post' %}
-          {% endif %}
-          <article class="h-entry home-entry home-entry--{{ entryType }}">
-            <div class="flex flex-wrap items-center gap-3 mb-2">
-              <span class="entry-type-badge">
-                <span class="entry-type-badge__icon" aria-hidden="true">{{ entryIcon | safe }}</span>
-                <span class="entry-type-badge__label">{{ entryLabel }}</span>
-              </span>
-              {% if publishedDate %}
-                <time class="dt-published home-entry__date" datetime="{{ publishedDate | htmlDateString }}">{{ publishedDate | readableDate }}</time>
-              {% endif %}
-            </div>
-
-            <h3 class="p-name text-xl font-semibold mb-2">
-              <a class="u-url hover:text-purple-600 dark:hover:text-purple-400 transition-colors" href="{{ entry.url }}">
-                {{ entry.data.title }}
-              </a>
-            </h3>
-
-            {% if entry.data.description %}
-              <p class="p-summary text-gray-700 dark:text-gray-300 mb-3 leading-relaxed">{{ entry.data.description }}</p>
-            {% endif %}
-
-            {% if entry.data.tags %}
-              <div class="flex flex-wrap gap-2">
-                {% for tag in entry.data.tags %}
-                  {% if tag != 'posts' and tag != 'journal' %}
-                    <a class="p-category px-2 py-1 rounded text-xs hover:opacity-80 transition-opacity" style="background-color: {{ tag | tagColor }}; color: {{ tag | tagTextColor }}" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            {% endif %}
-          </article>
+  <div class="home-columns">
+    <section class="recent window">
+      <h2 class="window-title">
+        <span class="hours-only">Recent writing</span>
+        <span class="journal-only">Posts &amp; notes</span>
+        <span class="mac-only">Recent files</span>
+      </h2>
+      <ul>
+        {% for item in home.recent %}
+          <li class="h-entry writing-row{% if item.url == home.weekly.url %} weekly-row{% endif %}">
+            <a class="u-url p-name" href="{{ item.url }}">
+              {% if 'reviews' in item.data.tags %}<span class="review-label">★ Tech Review</span>{% endif %}
+              {{ item.data.title | escape }}
+            </a>
+            <time class="dt-published" datetime="{{ item | publishedDate | htmlDateString }}">{{ item | publishedDate | formatDate('MMM D') }}</time>
+          </li>
         {% endfor %}
-      </div>
+      </ul>
+    </section>
 
-      <div class="text-center mt-8">
-        <a href="/blog/" class="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:underline">
-          View all posts &rarr;
-        </a>
-      </div>
-    {% else %}
-      <div class="text-center py-12 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
-        <p class="text-gray-500 dark:text-gray-400 text-lg mb-4">No entries yet.</p>
-        <p class="text-gray-600 dark:text-gray-300">This is where new posts, notes, and updates will show up.</p>
-      </div>
+    {% if home.weekly %}
+      <section class="weekly hours-only h-entry">
+        <h2><a href="/tags/weeklynotes/">Weekly notes</a></h2>
+        <h3><a class="u-url p-name" href="{{ home.weekly.url }}">{{ home.weekly.data.title | escape }}</a></h3>
+        <time class="dt-published" datetime="{{ home.weekly | publishedDate | htmlDateString }}">{{ home.weekly | publishedDate | readableDate }}</time>
+        {% if home.weekly.data.description %}<p class="p-summary">{{ home.weekly.data.description | escape }}</p>{% endif %}
+      </section>
     {% endif %}
-  </section>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
-    <a href="/now/" class="block p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors">
-      <div class="text-2xl mb-2">&#128205;</div>
-      <h3 class="font-semibold text-blue-800 dark:text-blue-200">What I'm focused on</h3>
-      <p class="text-sm text-blue-600 dark:text-blue-300">Projects, work, and current life updates</p>
-    </a>
+    {% if home.archive.length %}
+      <section class="archive journal-only" data-archive="{{ home.archiveJSON | escape }}">
+        <div>
+          <h2>From the archive</h2>
+          <button type="button" hidden>Another pick ↻</button>
+        </div>
+        <p aria-live="polite" aria-atomic="true">
+          <a href="{{ home.archive[0].url }}">{{ home.archive[0].title | escape }}</a>
+          <time datetime="{{ home.archive[0].date }}">{{ home.archive[0].label }}</time>
+        </p>
+      </section>
+    {% endif %}
 
-    <a href="/notes/" class="block p-4 bg-green-50 dark:bg-green-900/20 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors">
-      <div class="text-2xl mb-2">&#128221;</div>
-      <h3 class="font-semibold text-green-800 dark:text-green-200">Weekly notes and smaller posts</h3>
-      <p class="text-sm text-green-700 dark:text-green-200">Shorter updates that still deserve a permalink</p>
-    </a>
-
-    <a href="/sitemap/" class="block p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-900/30 transition-colors">
-      <div class="text-2xl mb-2">&#128506;&#65039;</div>
-      <h3 class="font-semibold text-purple-800 dark:text-purple-200">Explore the whole site</h3>
-      <p class="text-sm text-purple-600 dark:text-purple-300">Browse pages, posts, tags, and site sections</p>
-    </a>
+    {% if home.desk %}
+      <section class="window desk mac-only">
+        <h2 class="window-title"><span>On my desk</span></h2>
+        <div>
+          <time datetime="{{ home.deskDate | htmlDateString }}">{{ home.deskDate | readableDate }}</time>
+          <h3><a href="{{ home.desk.url }}">{{ home.desk.data.title | escape }} ↗</a></h3>
+          <p>{{ home.desk.data.description | escape }}</p>
+          {% if home.article %}<a href="{{ home.article.url }}">Why I built it →</a>{% endif %}
+        </div>
+      </section>
+    {% endif %}
   </div>
+
+  <nav aria-label="Explore" class="home-links">
+    <a href="/blog/">All posts →</a>
+    <a href="/tags/weeklynotes/">Weekly notes</a>
+    <a href="/now/">Now</a>
+    <a href="/guestbook/">Guestbook</a>
+    <a href="/sitemap/">Site directory</a>
+    <a href="/feed.xml">RSS</a>
+  </nav>
 </div>

@@ -4,6 +4,7 @@ permalink: /style/
 title: Colophon & Style Guide
 description: "The CybersecKyle branding, typography, colors, and tools behind Kyle Reddoch's personal site."
 ---
+{% from "partials/site-tag.njk" import siteTag %}
 
 <div class="max-w-4xl">
   <h1 class="text-3xl font-bold mb-2 flex items-center gap-2">
@@ -93,9 +94,9 @@ description: "The CybersecKyle branding, typography, colors, and tools behind Ky
         <div>
           <h3 class="text-xl font-semibold mb-3">Tags</h3>
           <div class="flex flex-wrap gap-3">
-            <span class="px-3 py-1 text-sm rounded-full" style="background-color: #dbeafe; color: #1e40af;">#eleventy</span>
-            <span class="px-3 py-1 text-sm rounded-full" style="background-color: #fae8ff; color: #a21caf;">#mastodon</span>
-            <span class="px-3 py-1 text-sm rounded-full" style="background-color: #d1fae5; color: #065f46;">#security</span>
+            {% for tag in ['eleventy', 'mastodon', 'security'] %}
+              {{ siteTag(tag, 'px-3 py-1 text-sm rounded-full') }}
+            {% endfor %}
           </div>
         </div>
 
@@ -111,7 +112,7 @@ description: "The CybersecKyle branding, typography, colors, and tools behind Ky
     <section aria-labelledby="article-components">
       <div class="prose">
         <h2 id="article-components">Shared content styling</h2>
-        <p>Posts, notes, and pages share these headings, quotes, callouts, and interactive details.</p>
+        <p>Posts, notes, and pages share these headings, quotes, callouts, and interactive details. Use Themes at the top of the page to compare After Hours, Journal, and Classic Mac. The sun and moon button switches between light and dark in each design.</p>
         <blockquote>
           <p>A good personal site should feel calm, readable, and unmistakably yours.</p>
         </blockquote>
@@ -166,7 +167,7 @@ The contents section appears automatically on articles with at least three main 
     <section>
       <h2 class="text-2xl font-semibold mb-4">Colophon</h2>
       <div class="space-y-4 text-gray-700 dark:text-gray-300">
-        <p>This site is built with Eleventy and shaped around the IndieWeb Starter Blog design, then customized with my own publishing workflow, Mastodon sharing, OG image generation, search, notes, listening, and bookshelf integrations.</p>
+        <p>This site is built with Eleventy and shaped around the IndieWeb Starter Blog design, then customized with my own publishing workflow, Mastodon sharing, OG image generation, search, notes, and bookshelf integrations.</p>
         <p>The visual direction leans on a dark-first palette, rounded surfaces, colorful tag treatments, and a logo system built around my current CybersecKyle mark.</p>
         <p>Accessibility features include theme switching, font controls, contrast controls, and reduced-motion support.</p>
       </div>

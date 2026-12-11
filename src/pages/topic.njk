@@ -11,6 +11,7 @@ eleventyComputed:
   title: "{{ topic.name }}"
   description: "{{ topic.description }}"
 ---
+{% from "partials/site-tag.njk" import siteTag %}
 
 {% set topicPosts = [] %}
 {% for post in collections.homeEntries %}
@@ -102,7 +103,7 @@ eleventyComputed:
               <div class="topic-tags">
                 {% for tag in post.data.tags | head(5) %}
                   {% if tag != 'posts' and tag != 'journal' %}
-                    <a style="background-color: {{ tag | tagColor }}; color: {{ tag | tagTextColor }}" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+                    {{ siteTag(tag) }}
                   {% endif %}
                 {% endfor %}
               </div>
@@ -119,7 +120,7 @@ eleventyComputed:
     <h2>Matching Tags</h2>
     <div class="topic-tags">
       {% for tag in topic.matchTags %}
-        <a style="background-color: {{ tag | tagColor }}; color: {{ tag | tagTextColor }}" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+        {{ siteTag(tag) }}
       {% endfor %}
     </div>
   </section>

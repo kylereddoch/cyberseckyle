@@ -1,0 +1,18 @@
+---
+layout: base
+permalink: /build/
+title: Things I build
+description: "Apps I make through RelayByte and the projects I work on in my spare time."
+---
+<div class="prose">
+  <h1>Things I build</h1>
+  <p>I’m the solo developer behind <a href="https://relaybyte.dev/">RelayByte</a>. Here are my apps and the projects I work on outside the studio.</p>
+  {% for group in ['apps', 'projects'] %}
+    <h2><a href="/{{ group }}/">{{ group | capitalize }} →</a></h2>
+    <ul>
+      {% for item in collections[group] %}
+        <li><a href="{{ item.url }}">{{ item.data.title | escape }}</a> — {{ (item.data.summary or item.data.description) | escape }}</li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</div>
