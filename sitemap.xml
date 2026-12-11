@@ -4583,6 +4583,17 @@
       
 
       <url>
+        <loc>https://www.kylereddoch.me/build/</loc>
+        
+        <changefreq>monthly</changefreq>
+    </url>
+    
+  
+    
+
+      
+
+      <url>
         <loc>https://www.kylereddoch.me/carry/</loc>
         
         <changefreq>monthly</changefreq>
@@ -4696,17 +4707,6 @@
 
       <url>
         <loc>https://www.kylereddoch.me/links/</loc>
-        
-        <changefreq>monthly</changefreq>
-    </url>
-    
-  
-    
-
-      
-
-      <url>
-        <loc>https://www.kylereddoch.me/listening/</loc>
         
         <changefreq>monthly</changefreq>
     </url>
@@ -6984,17 +6984,6 @@
 
       <url>
         <loc>https://www.kylereddoch.me/uses/</loc>
-        
-        <changefreq>monthly</changefreq>
-    </url>
-    
-  
-    
-
-      
-
-      <url>
-        <loc>https://www.kylereddoch.me/watching/</loc>
         
         <changefreq>monthly</changefreq>
     </url>

@@ -144,11 +144,10 @@
     }
 
     if (items.length === 0) {
-      searchResults.innerHTML = `
-        <div class="p-4 text-gray-500">
-          No results found for "${query}"
-        </div>
-      `;
+      const empty = document.createElement('div');
+      empty.className = 'p-4 text-gray-500';
+      empty.textContent = 'No results found for "' + query + '"';
+      searchResults.replaceChildren(empty);
     } else {
       searchResults.innerHTML = items.map(item => `
         <a href="${item.id}" class="block p-3 hover:bg-gray-50 dark:hover:bg-gray-800 border-b border-gray-100 dark:border-gray-700 last:border-b-0">
@@ -156,7 +155,7 @@
           <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">${highlightMatch(item.description || item.content, query)}</div>
           ${Array.isArray(item.tags) && item.tags.length > 0 ? `
             <div class="flex flex-wrap gap-1 mt-2">
-              ${item.tags.slice(0, 3).map(tag => `<span class="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded">#${tag}</span>`).join('')}
+              ${item.tags.slice(0, 3).map(tag => `<span class="site-tag text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded">#${tag}</span>`).join('')}
             </div>
           ` : ''}
         </a>

@@ -136,6 +136,17 @@
   window.addEventListener('scroll', scheduleProgressUpdate, { passive: true });
   window.addEventListener('resize', scheduleProgressUpdate, { passive: true });
 
+  // Allow the controls to work for this page even if browser storage is blocked.
+  const temporary = new Map();
+  const getPreference = key => {
+    if (temporary.has(key)) return temporary.get(key);
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const savePreference = (key, value) => {
+    temporary.set(key, value);
+    try { localStorage.setItem(key, value); } catch { /* session only */ }
+  };
+
   const darkToggle = document.getElementById('dark-toggle');
 
   const setToggleUI = (isDark) => {
@@ -148,17 +159,56 @@
   const applyTheme = (isDark) => {
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.classList.toggle('light', !isDark);
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
     setToggleUI(isDark);
   };
 
-  const savedTheme = localStorage.getItem('theme');
-  const initialDark = savedTheme ? savedTheme === 'dark' : true;
-  applyTheme(initialDark);
+  const designs = document.querySelectorAll('[data-design-choice]');
+  const applyDesign = design => {
+    document.documentElement.dataset.design = design;
+    designs.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.designChoice === design)));
+    // Keep the pre-paint decision in base.njk in sync. Only the mode button saves a color choice.
+    const saved = getPreference('theme');
+    applyTheme(saved ? saved === 'dark' : design === 'after-hours');
+  };
 
-  if (darkToggle) {
-    darkToggle.addEventListener('click', () => {
-      applyTheme(!document.documentElement.classList.contains('dark'));
+  applyDesign(document.documentElement.dataset.design);
+  designs.forEach(button => button.addEventListener('click', () => {
+    const design = button.dataset.designChoice;
+    savePreference('design', design);
+    applyDesign(design);
+  }));
+
+  darkToggle?.addEventListener('click', () => {
+    const dark = !document.documentElement.classList.contains('dark');
+    savePreference('theme', dark ? 'dark' : 'light');
+    applyTheme(dark);
+  });
+
+  const archive = document.querySelector('[data-archive]');
+  if (archive) {
+    const picks = JSON.parse(archive.dataset.archive);
+    const link = archive.querySelector('a');
+    const time = archive.querySelector('time');
+    const next = archive.querySelector('button');
+    // Calculate from the Chicago calendar date so DST never moves the Monday rollover.
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric'
+    }).formatToParts(new Date());
+    const date = Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
+    const monday = Date.UTC(1970, 0, 5);
+    let index = Math.floor((Date.UTC(date.year, date.month - 1, date.day) - monday) / 604800000);
+    const showPick = () => {
+      const pick = picks[index % picks.length];
+      link.textContent = pick.title;
+      link.href = pick.url;
+      time.dateTime = pick.date;
+      time.textContent = pick.label;
+    };
+    showPick();
+    next.hidden = picks.length < 2;
+    next.addEventListener('click', () => {
+      index++;
+      showPick();
     });
   }
 
@@ -177,9 +227,9 @@
   };
 
   const applyA11y = () => {
-    const size = parseFloat(localStorage.getItem('fontScale') || '1');
-    const highContrast = localStorage.getItem('highContrast') === '1';
-    const reduceMotion = localStorage.getItem('reduceMotion') === '1';
+    const size = parseFloat(getPreference('fontScale') || '1');
+    const highContrast = getPreference('highContrast') === '1';
+    const reduceMotion = getPreference('reduceMotion') === '1';
 
     requestAnimationFrame(() => {
       document.documentElement.style.setProperty('font-size', `${size * 100}%`);
@@ -195,32 +245,32 @@
 
   if (fontInc) {
     fontInc.addEventListener('click', () => {
-      const size = Math.min(1.5, parseFloat(localStorage.getItem('fontScale') || '1') + 0.1);
-      localStorage.setItem('fontScale', String(size));
+      const size = Math.min(1.5, parseFloat(getPreference('fontScale') || '1') + 0.1);
+      savePreference('fontScale', String(size));
       applyA11y();
     });
   }
 
   if (fontDec) {
     fontDec.addEventListener('click', () => {
-      const size = Math.max(0.8, parseFloat(localStorage.getItem('fontScale') || '1') - 0.1);
-      localStorage.setItem('fontScale', String(size));
+      const size = Math.max(0.8, parseFloat(getPreference('fontScale') || '1') - 0.1);
+      savePreference('fontScale', String(size));
       applyA11y();
     });
   }
 
   if (contrastToggle) {
     contrastToggle.addEventListener('click', () => {
-      const next = localStorage.getItem('highContrast') === '1' ? '0' : '1';
-      localStorage.setItem('highContrast', next);
+      const next = getPreference('highContrast') === '1' ? '0' : '1';
+      savePreference('highContrast', next);
       applyA11y();
     });
   }
 
   if (motionToggle) {
     motionToggle.addEventListener('click', () => {
-      const next = localStorage.getItem('reduceMotion') === '1' ? '0' : '1';
-      localStorage.setItem('reduceMotion', next);
+      const next = getPreference('reduceMotion') === '1' ? '0' : '1';
+      savePreference('reduceMotion', next);
       applyA11y();
     });
   }
@@ -292,10 +342,10 @@
     fontToggle.addEventListener('click', () => {
       const next = !document.documentElement.classList.contains('system-fonts');
       applyFontPref(next);
-      localStorage.setItem('systemFonts', next ? '1' : '0');
+      savePreference('systemFonts', next ? '1' : '0');
     });
 
-    applyFontPref(localStorage.getItem('systemFonts') === '1');
+    applyFontPref(getPreference('systemFonts') === '1');
   }
 
   normalizeCodeBlocks();
