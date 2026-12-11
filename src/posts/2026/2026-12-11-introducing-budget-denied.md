@@ -9,7 +9,7 @@ featuredImage: /assets/images/budget-denied-hero.png
 featuredImageAlt: "BudgetDenied's yellow ticket logo and Underfunded. Well equipped. headline on a charcoal background, with $0. No account. No uploads. beneath."
 featuredImageCaption: 'Official BudgetDenied launch artwork from my <a href="https://budgetdenied.relaybyte.dev/">RelayByte project</a>, using its current ticket logo and yellow-and-charcoal branding.'
 tags: [projects, IT, MSP, cybersecurity, RelayByte]
-publishedAt: 2026-12-11T16:01:26Z
+publishedAt: "Fri Dec 11 2026 16:01:26 GMT+0000 (Coordinated Universal Time)"
 social:
   post_to: [mastodon, x]
   tags: [IT, MSP, Cybersecurity]
@@ -31,6 +31,7 @@ social:
 
       Check out the toolbox:
       {url}
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117768533813804795}, x: {url: https://twitter.com/thecyberseckyle/status/2131420479810404726, buffer_id: 6b1c1fa0493a6639d480d73f}}
 ---
 
 An inventory export needs comparing with last month's version. A maintenance notice needs a clear start time, an end time, and a calendar invite. Someone sends a suspicious link, and the first job is to understand what it actually points to.
