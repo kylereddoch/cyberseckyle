@@ -4478,6 +4478,32 @@
       
 
       <url>
+        <loc>https://www.kylereddoch.me/apps/budget-denied/</loc>
+        
+        <lastmod>2026-12-11T15:14:16.000Z</lastmod>
+        
+        <changefreq>monthly</changefreq>
+    </url>
+    
+  
+    
+
+      
+
+      <url>
+        <loc>https://www.kylereddoch.me/blog/introducing-budget-denied/</loc>
+        
+        <lastmod>2026-12-11T15:14:16.000Z</lastmod>
+        
+        <changefreq>monthly</changefreq>
+    </url>
+    
+  
+    
+
+      
+
+      <url>
         <loc>https://www.kylereddoch.me/assets/svg/badges/README/</loc>
         
         <changefreq>monthly</changefreq>
@@ -6296,6 +6322,17 @@
 
       <url>
         <loc>https://www.kylereddoch.me/tags/python/</loc>
+        
+        <changefreq>monthly</changefreq>
+    </url>
+    
+  
+    
+
+      
+
+      <url>
+        <loc>https://www.kylereddoch.me/tags/relaybyte/</loc>
         
         <changefreq>monthly</changefreq>
     </url>
