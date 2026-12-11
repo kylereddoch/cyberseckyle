@@ -13,7 +13,7 @@
     <link>https://www.kylereddoch.me/</link>
     <description>CybersecKyle is the personal site of Kyle Reddoch, a cybersecurity expert and IT professional sharing practical guides, incident lessons, everyday defense tips, and more.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 CST</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:05:00 CST</lastBuildDate>
     <atom:link href="https://www.kylereddoch.me/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://www.kylereddoch.me/assets/images/logo.png</url>
@@ -47,7 +47,7 @@
       <title>How to tell whether Windows LAPS actually rotated the password</title>
       <link>https://www.kylereddoch.me/blog/windows-laps-password-rotation-verification/</link>
       <guid isPermaLink="true">https://www.kylereddoch.me/blog/windows-laps-password-rotation-verification/</guid>
-      <pubDate>Fri, 11 Dec 2026 09:00:00 CST</pubDate>
+      <pubDate>Fri, 11 Dec 2026 09:05:00 CST</pubDate>
       <xhtml:a class="browser-title" href="https://www.kylereddoch.me/blog/windows-laps-password-rotation-verification/">How to tell whether Windows LAPS actually rotated the password</xhtml:a>
       <xhtml:img class="browser-image" src="https://www.kylereddoch.me/img/4-PoyjLbxJ-1280.jpeg" alt="A Windows LAPS rotation pairs directory event 10018 or 10029 with local account update event 10020 in the same cycle." />
       <dc:creator>Kyle Reddoch</dc:creator>
