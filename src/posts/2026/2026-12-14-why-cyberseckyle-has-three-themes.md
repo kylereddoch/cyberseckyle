@@ -27,6 +27,8 @@ social:
       Here’s how I built all three themes for CybersecKyle with #Eleventy.
 
       {url}
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117786911703563584}, x: {url: https://twitter.com/thecyberseckyle/status/2132596673889161626, buffer_id: 6b20670b8f61f5c2da36e697}}
+publishedAt: "2026-12-14T22:00:40.008Z"
 ---
 
 I went into this redesign thinking I’d look at a few different ideas for CybersecKyle and pick the one I liked best. I got as far as picking which one you would see first.
