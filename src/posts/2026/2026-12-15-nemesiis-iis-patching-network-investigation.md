@@ -33,6 +33,8 @@ social:
       {url}
 
       #NemesIIS #WindowsServer #MSP
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117791563208711079}, x: {url: https://twitter.com/thecyberseckyle/status/2132894360962248893, buffer_id: 6b217c49de90c7e293e99643}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7538660149947875330, buffer_id: 6b217c4c3a9d81d587fa1975}}
+publishedAt: "2026-12-15T17:43:36.344Z"
 ---
 
 NemesIIS is the name for [CVE-2026-142748](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/), a vulnerability in classic ASP\.NET that can let someone run code on a web server without signing in. If you manage Microsoft Internet Information Services (IIS), the fix is easy to miss in last week's patch reports. It shipped in the **December 8 .NET Framework update**.
