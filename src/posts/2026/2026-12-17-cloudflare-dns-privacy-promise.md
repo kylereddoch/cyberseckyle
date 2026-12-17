@@ -29,6 +29,8 @@ social:
       {url}
 
       #DNS #Privacy #MSP
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117803803639454219}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7539443528935051265, buffer_id: 6b2455e01944729d888b9b3c}}
+publishedAt: "2026-12-17T21:36:30.495Z"
 ---
 
 Cloudflare sent me an email about its upcoming privacy policy update, so I read the current policy and the January 15, 2027 version side by side. A specific promise about its `1.1.1.1` public DNS resolver is missing. I wanted to flag that for anyone who put `1.1.1.1` on a home router or client network and may not revisit the choice while DNS keeps working.
