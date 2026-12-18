@@ -8,6 +8,8 @@ tags: [cybersecurity, infosec, security-signal-weekly, vulnerability-management,
 social:
   post_to: [mastodon, x, linkedin]
   tags: [Cybersecurity, InfoSec, ThreatIntel, WeeklySecurity]
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117809371935545873}, x: {url: https://twitter.com/thecyberseckyle/status/2134034119818408133, buffer_id: 6b25a1c4a59049041a60679e}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7539799905385504768, buffer_id: 6b25a1c754df89886e62bba9}}
+publishedAt: "2026-12-18T21:12:35.951Z"
 ---
 
 ## Overview
