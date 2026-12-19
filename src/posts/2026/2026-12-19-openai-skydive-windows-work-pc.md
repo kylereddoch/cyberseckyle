@@ -29,6 +29,8 @@ social:
       {url}
 
       #Cybersecurity #Windows #MSP
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117813628596536954}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7540072329813360642, buffer_id: 6b269f7c7424fca923e847ee}}
+publishedAt: "2026-12-19T15:15:07.443Z"
 ---
 
 If a client asked me whether to let the help desk use OpenAI’s Skydive, I’d be comfortable putting it on a training PC. I’d keep it off the workstation a technician uses to manage fifteen customers. What got my attention was the speed. In [TechCrunch’s launch coverage](https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/), OpenAI researcher Hanson Wang said Skydive could click 300 times a minute in its fastest mode. At five clicks a second, how much of a customer’s name could I read before the cursor moved on?
