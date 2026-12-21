@@ -31,6 +31,8 @@ social:
       {url}
 
       #SmallBusiness #Cybersecurity #MSP
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117825775862222262}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7540849754960945152, buffer_id: 6b2973863a7452f35c53f171}}
+publishedAt: "2026-12-21T18:44:20.007Z"
 ---
 
 Say a customer sends your business a security questionnaire. One question asks whether you test your backups. You call your IT provider, who pulls up last Thursday’s ticket. A technician restored the payroll spreadsheet in ten minutes. Would you put a check in the box?
