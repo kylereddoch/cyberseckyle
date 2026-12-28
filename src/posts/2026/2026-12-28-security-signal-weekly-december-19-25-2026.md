@@ -35,6 +35,8 @@ social:
       {url}
 
       #Cybersecurity #InfoSec #ThreatIntel
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117864632775081035}, x: {url: https://twitter.com/thecyberseckyle/status/2137570814350205133, buffer_id: 6b327f929efd29bb471b4879}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7543336601716957184, buffer_id: 6b327f95bea3262700e4f661}}
+publishedAt: "2026-12-28T15:26:09.445Z"
 ---
 
 ## Overview
