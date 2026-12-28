@@ -8,6 +8,33 @@ tags: [cybersecurity, infosec, security-signal-weekly, vulnerability-management,
 social:
   post_to: [mastodon, x, linkedin]
   tags: [Cybersecurity, InfoSec, ThreatIntel, WeeklySecurity]
+  status:
+    mastodon: |-
+      A quick apology: I wasn't feeling well this past weekend, so Security Signal Weekly is a few days late.
+
+      This edition covers ServiceNow exploitation, Apple's MobileBackup zero-day, malicious agent skills, fake GitHub fixes, and payment skimmers hiding in trusted vendor scripts.
+
+      {url}
+
+      #Cybersecurity #InfoSec #ThreatIntel
+    x: |-
+      A late Security Signal Weekly—I wasn't feeling well this weekend.
+
+      ServiceNow exploitation, an Apple zero-day, malicious agent skills, fake GitHub fixes, and compromised checkout scripts made the list.
+
+      {url}
+    linkedin: |-
+      Security Signal Weekly is a few days late. I wasn't feeling well this past weekend, and I'm sorry I didn't get it out Friday.
+
+      The stories worth carrying into the next workweek share a problem: organizations trusted the wrong path. ServiceNow confirmed exploitation of its AI Platform, W3C traced an intrusion through its public HTML validator, malicious agent skills climbed a public leaderboard, and payment skimmers reached checkout pages through vendor-hosted scripts.
+
+      For defenders and MSPs, the practical work is to verify patched versions, inspect identity and management changes, and inventory the staging systems and third-party code that can still reach production secrets or customer data.
+
+      The full roundup includes ten stories and concrete actions for each:
+
+      {url}
+
+      #Cybersecurity #InfoSec #ThreatIntel
 ---
 
 ## Overview
