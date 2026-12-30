@@ -1125,9 +1125,29 @@
   text-decoration: none;
 }
 
+body > footer > .container {
+  container-type: inline-size;
+}
+
 .footer-layout {
   display: grid;
   gap: 2rem;
+}
+
+@container (26rem <= width < 36rem) {
+  .footer-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .footer-layout > section:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (width >= 36rem) {
+  .footer-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr) minmax(0, 1fr);
+  }
 }
 
 .author-card__avatar {
@@ -2211,10 +2231,6 @@
 }
 
 @media (min-width: 900px) {
-  .footer-layout {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1fr);
-  }
-
   .bookshelf-cover-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.75rem 1.25rem;
