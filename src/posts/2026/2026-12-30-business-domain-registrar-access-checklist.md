@@ -35,7 +35,7 @@ social:
       {url}
 
       #SmallBusiness #Cybersecurity #BusinessContinuity
-  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117876484327263330}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7544095093293469696, buffer_id: 6b3541fb0ddb17bb3efc025c}}
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117876484327263330}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7544095093293469696, buffer_id: 6b3541fb0ddb17bb3efc025c}, x: {url: https://x.com/thecyberseckyle/status/2138353870208114934}}
 publishedAt: "2026-12-30T17:40:09.782Z"
 ---
 
@@ -105,3 +105,5 @@ Put the results in the business’s secure records where the people covering for
 I’d want the November renewal settled before the developer retires in June. Have the person taking over sign in, pull up the registration and show the bookkeeper who’s going to bill the business. If they get as far as a code sent to the developer’s cell phone, you’ve still got the developer handy to straighten that out.
 
 I’d have the bookkeeper hang on to the rest of those invoices, too. The reader who suggested checking the domain registrar also mentioned the firewall portal and the payroll administrator’s login.
+
+[Discuss this article on X]({{ social.posts.x.url }})
