@@ -35,6 +35,8 @@ social:
       {url}
 
       #SmallBusiness #Cybersecurity #BusinessContinuity
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117876484327263330}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7544095093293469696, buffer_id: 6b3541fb0ddb17bb3efc025c}}
+publishedAt: "2026-12-30T17:40:09.782Z"
 ---
 
 After I wrote about [how I’d spend 90 days with a small business and its IT provider](/blog/small-business-cybersecurity-baseline-90-day-plan/), [a reader suggested adding something to the first month](https://mastodon.social/@eisler/117828920382354721). Go through last year’s invoices and look for services somebody registered in their own name. One of the examples was the domain registrar.
