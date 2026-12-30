@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="{{ meta.lang }}" class="dark scroll-smooth" data-design="after-hours">
+{% set linkedDesign = homeVariant if homeVariant in meta.ogDesigns else '' %}
+<html lang="{{ meta.lang }}" class="{% if linkedDesign %}light{% else %}dark{% endif %} scroll-smooth" data-design="{{ linkedDesign or 'after-hours' }}"{% if homeVariant %} data-home-variant="{{ homeVariant }}"{% endif %}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {% set documentTitle = seoTitle or title %}
     <title>
-      {% if page.url == '/' %}
+      {% if page.url == '/' or homeVariant %}
         {{ documentTitle or meta.siteName }}
       {% elseif documentTitle %}
         {{ documentTitle }} - {{ meta.siteName }}
@@ -20,15 +21,14 @@
       (function() {
         try {
           var savedTheme = localStorage.getItem('theme');
-          var design = localStorage.getItem('design');
+          var design = '{{ linkedDesign }}' || localStorage.getItem('design');
           if (design === 'classic-mac' || design === 'journal') document.documentElement.dataset.design = design;
           var useDark = savedTheme ? savedTheme === 'dark' : document.documentElement.dataset.design === 'after-hours';
           document.documentElement.classList.toggle('dark', useDark);
           document.documentElement.classList.toggle('light', !useDark);
           document.documentElement.classList.toggle('system-fonts', localStorage.getItem('systemFonts') === '1');
         } catch (error) {
-          document.documentElement.classList.add('dark');
-          document.documentElement.classList.remove('light');
+          // The server-rendered design and mode also work without storage.
         }
       })();
     </script>
@@ -59,7 +59,7 @@
     <div id="progress-bar" aria-hidden="true"></div>
 
     {% set url = page.url or '/' %}
-    {% set isHome = url == '/' %}
+    {% set isHome = url == '/' or homeVariant %}
     {% set isBlog = url == '/blog/' or '/blog/' in url %}
     {% set isCybersecurity = url == '/topics/cybersecurity/' or url == '/tags/cybersecurity/' %}
     {% set isReviews = url == '/topics/tech-reviews/' %}
@@ -84,7 +84,7 @@
         </button>
 
         <a class="site-brand no-indicator" href="/">
-          <img class="site-brand__logo" src="/assets/images/logo.png" alt="" width="40" height="40" />
+          <img class="site-brand__logo" src="{{ meta.author.avatar }}" alt="" width="40" height="40" eleventy:widths="40,80" sizes="40px" loading="eager" />
           <span class="site-title text-lg font-semibold tracking-tight">{{ meta.siteName }}</span>
         </a>
 

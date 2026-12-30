@@ -1,6 +1,11 @@
 ---
 layout: base
-permalink: /
+homeVariants: [default, journal, classic-mac]
+pagination:
+  data: homeVariants
+  size: 1
+  alias: homeVariant
+permalink: "{% if homeVariant == 'default' %}/{% else %}/themes/{{ homeVariant }}/{% endif %}"
 title: CybersecKyle
 seoTitle: "Kyle Reddoch - Security, Tech & Life"
 description: "Kyle Reddoch on IT, cybersecurity, building apps at RelayByte, and life outside of work."
@@ -13,7 +18,7 @@ description: "Kyle Reddoch on IT, cybersecurity, building apps at RelayByte, and
     <p class="window-title mac-only"><span>About this Mac user</span></p>
     <div class="bio-body">
       <div class="portrait" aria-hidden="true">
-        <img src="/assets/images/mediakitintro.jpeg" alt="" eleventy:widths="512,1024" sizes="510px" loading="lazy" />
+        <img src="{{ meta.author.avatar }}" alt="" eleventy:widths="128,256" sizes="122px" loading="lazy" />
       </div>
       <div>
         <h1 class="p-name">

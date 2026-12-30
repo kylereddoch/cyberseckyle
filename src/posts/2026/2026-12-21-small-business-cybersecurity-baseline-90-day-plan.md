@@ -1,6 +1,7 @@
 ---
 date: 2026-12-21T11:39:00-06:00
 title: Small Business Cybersecurity Needs a Baseline People Can Actually Maintain
+ogHighlight: People Can Actually Maintain
 seoTitle: A Small Business Cybersecurity Baseline You Can Actually Maintain
 description: A 90-day plan for a small business and its IT provider to check who has access, test a restore, and settle who answers the phone when payroll is due.
 searchIntent: How can a small business with limited IT staff prioritize security work over 90 days and verify that the basics still work afterward?

@@ -1,0 +1,30 @@
+{% from "partials/icons.njk" import icon %}
+{% macro authorCard(meta, personal, contact=false) %}
+<section class="author-card h-card" aria-label="Kyle Reddoch">
+  <div class="author-card__portrait">
+    <img class="author-card__avatar u-photo" src="{{ meta.author.avatar }}" alt="" width="96" height="96" eleventy:widths="96,192" sizes="96px" loading="lazy" />
+  </div>
+  <div class="author-card__identity">
+    <h2 class="p-name"><a class="u-url" href="{{ meta.url }}" rel="me">{{ meta.author.name }}</a></h2>
+    <span class="p-nickname">{{ meta.siteName }}</span>
+  </div>
+  {% if contact %}
+    <p class="p-note">Have a question about something I wrote? Send me a link to the post and tell me what you’re working on.</p>
+    <div class="author-card__links">
+      <a class="u-email" href="mailto:{{ meta.author.email }}">{{ icon('mail','w-4 h-4') }} {{ meta.author.email }}</a>
+      <div>
+        <a class="u-url" href="{{ personal.platforms.x }}" rel="me">X</a>
+        <a class="u-url" href="{{ personal.platforms.mastodon }}" rel="me">Mastodon</a>
+        <a class="u-url" href="{{ personal.platforms.github }}" rel="me">GitHub</a>
+        <a class="u-url" href="{{ personal.platforms.linkedin }}" rel="me">LinkedIn</a>
+      </div>
+    </div>
+  {% else %}
+    <p class="p-note">I help small businesses with IT and cybersecurity. I also build apps through <a href="https://relaybyte.dev/">RelayByte</a>, my one-person software studio.</p>
+    <div class="author-card__links">
+      <a href="/about/" class="post-author-link">More about me</a>
+      <a href="/donate/" class="post-author-link">Support my work</a>
+    </div>
+  {% endif %}
+</section>
+{% endmacro %}

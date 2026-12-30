@@ -1,4 +1,4 @@
-{% set pageUrl = page.url | url | absoluteUrl(meta.url) %}
+{% set pageUrl = (canonicalPath or page.url) | url | absoluteUrl(meta.url) %}
 {% set personId = meta.url ~ '/#person' %}
 {% set websiteId = meta.url ~ '/#website' %}
 {% set pageId = pageUrl ~ '#webpage' %}
@@ -61,7 +61,7 @@
   {% set graph = (graph.push(webPageNode), graph) %}
   {% set articleImage = '' %}
   {% if featuredImage or featured_image %}
-    {% set articleImage = (featuredImage or featured_image) | absoluteUrl(meta.url) %}
+    {% set articleImage = (featuredImage or featured_image) | articleImageUrl(layout) | absoluteUrl(meta.url) %}
   {% else %}
     {% set articleImage = meta.url ~ '/assets/og-images/' ~ (slug or title | slugify) ~ '-preview.jpeg' %}
   {% endif %}
@@ -111,7 +111,7 @@
   {% set graph = (graph.push(webPageNode), graph) %}
 {% endif %}
 
-{% if page.url and page.url != '/' %}
+{% if page.url and page.url != '/' and not homeVariant %}
   {% set breadcrumbItems = [
     {
       '@type': 'ListItem',

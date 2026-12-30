@@ -18,6 +18,19 @@ description: "The CybersecKyle branding, typography, colors, and tools behind Ky
   <div class="space-y-12">
     <section aria-labelledby="branding-heading">
       <h2 id="branding-heading" class="text-2xl font-semibold mb-4">CybersecKyle Branding</h2>
+      <p class="mb-4">I use the same photo here and on X. When you share my homepage, the preview depends on which theme you’ve picked.</p>
+      <div class="grid gap-4 sm:grid-cols-3 mb-8">
+        {% for design in meta.ogDesigns %}
+          {% set name = design | replace('-', ' ') | title %}
+          <figure>
+            <a href="{{ meta.ogDefaults[design] }}">
+              <img eleventy:ignore src="{{ meta.ogDefaults[design] }}" alt="{{ name }} preview with Kyle Reddoch’s portrait" width="1200" height="630" loading="lazy" />
+            </a>
+            <figcaption class="mt-2"><a href="{% if design == 'after-hours' %}/{% else %}/themes/{{ design }}/{% endif %}">{{ name }}</a></figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+      <h3 class="text-lg font-semibold mb-4">Earlier Logos</h3>
       <div class="space-y-8">
         <figure>
           <img src="/assets/images/cyberseckyle-newsletter-logo-horizontal.png" alt="CybersecKyle horizontal logo with the hooded shield mark beside the name and the tagline cybersecurity · it · msp." width="764" height="288" style="display: block; width: 100%; max-width: 764px; height: auto;" />
@@ -30,7 +43,7 @@ description: "The CybersecKyle branding, typography, colors, and tools behind Ky
           </figure>
           <figure>
             <img src="/assets/images/logo.png" alt="CybersecKyle icon: a hooded figure in lilac and blue in front of a shield." width="180" height="180" style="display: block; width: 180px; max-width: 100%; height: auto;" />
-            <figcaption class="mt-2 text-sm"><a class="underline" href="/assets/images/logo.png">Icon</a></figcaption>
+            <figcaption class="mt-2 text-sm"><a class="underline" href="/assets/images/logo.png">Original icon</a></figcaption>
           </figure>
         </div>
       </div>

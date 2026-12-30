@@ -7,7 +7,7 @@ import {striptags} from './filters/striptags.js';
 import {slugifyString} from './filters/slugify.js';
 import {metaDescription} from './filters/meta-description.js';
 import {featuredImageCaptionHtml} from './filters/featured-image-caption.js';
-import {feedImage} from './filters/feed-image.js';
+import {articleImageUrl, feedImage} from './filters/feed-image.js';
 import {cdata} from './filters/cdata.js';
 
 export default {
@@ -20,6 +20,7 @@ export default {
   striptags,
   metaDescription,
   feedImage,
+  articleImageUrl,
   cdata,
   shuffleArray,
   sortAlphabetically,

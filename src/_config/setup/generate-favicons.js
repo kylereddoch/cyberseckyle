@@ -1,40 +1,25 @@
-import fs from 'node:fs';
+import fs from 'node:fs/promises';
 import sharp from 'sharp';
 import {sharpsToIco} from 'sharp-ico';
-import {pathToSvgLogo} from '../../_data/meta.js';
+import {author} from '../../_data/meta.js';
 
-async function createFavicons() {
-  const outputDir = 'src/assets/images/favicon';
-  fs.mkdirSync(outputDir, {recursive: true});
-
-  // Get the SVG logo
-  const svgBuffer = fs.readFileSync(pathToSvgLogo);
-
-  // SVG icon
-  fs.writeFileSync(`${outputDir}/favicon.svg`, svgBuffer);
-
-  // PNG icons
-  await sharp(svgBuffer).resize(192, 192).toFile(`${outputDir}/icon-192x192.png`);
-  await sharp(svgBuffer).resize(512, 512).toFile(`${outputDir}/icon-512x512.png`);
-  await sharp(svgBuffer).resize(180, 180).toFile(`${outputDir}/apple-touch-icon.png`);
-
-  // maskable icon
-  await sharp(svgBuffer)
-    .resize(512, 512)
-    .extend({
-      top: 50,
-      bottom: 50,
-      left: 50,
-      right: 50,
-      background: {r: 0, g: 0, b: 0, alpha: 0} // Transparent padding
-    })
-    .toFile(`${outputDir}/maskable-icon.png`);
-
-  // ICO icon
-  const iconSharp = sharp(svgBuffer);
-  await sharpsToIco([iconSharp], `${outputDir}/favicon.ico`, {sizes: [32]});
-
-  console.log('All favicons generated.');
+const output = 'src/assets/images/favicon';
+await fs.mkdir(output, {recursive: true});
+const portrait = await fs.readFile('src' + author.avatar);
+// Keep a square background on app icons. Browsers get a round portrait.
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="circle"><circle cx="200" cy="200" r="200"/></clipPath>
+  <image width="400" height="400" clip-path="url(#circle)" xlink:href="data:image/jpeg;base64,${portrait.toString('base64')}"/>
+</svg>`;
+await fs.writeFile(`${output}/favicon.svg`, svg);
+const icon = sharp(Buffer.from(svg));
+for (const size of [16, 32, 96]) {
+  await icon.clone().resize(size).png().toFile(`${output}/favicon-${size}x${size}.png`);
 }
-
-createFavicons();
+await sharpsToIco([icon], `${output}/favicon.ico`, {sizes: [16, 32, 48]});
+for (const size of [192, 512]) {
+  for (const prefix of ['android-chrome', 'web-app-manifest']) {
+    await sharp(portrait).resize(size).png({palette: true}).toFile(`${output}/${prefix}-${size}x${size}.png`);
+  }
+}
+await sharp(portrait).resize(180).png({palette: true}).toFile(`${output}/apple-touch-icon.png`);

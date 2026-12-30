@@ -1,6 +1,8 @@
 ---
 date: 2026-12-19T09:02:35-06:00
 title: OpenAI’s Skydive is on Windows. I’d Keep It Off the Work PC.
+ogHighlight: I’d Keep It Off the Work PC.
+ogArtwork: false
 seoTitle: Where to allow or block OpenAI Skydive on Windows workstations
 description: Skydive can click five times a second in its fastest mode. Here’s what I’d let a desktop agent do on a work PC and where I’d draw the line for an MSP.
 searchIntent: How should an IT team decide whether to allow OpenAI Skydive and other desktop AI agents on managed Windows PCs?

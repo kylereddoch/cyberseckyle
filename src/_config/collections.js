@@ -110,7 +110,7 @@ export const showInSitemap = collection => {
     .getFilteredByGlob('./src/**/*.{md,njk}')
     .filter(item => {
       const url = item?.url || '';
-      return !url.endsWith('.json') && !url.endsWith('.xml');
+      return !url.startsWith('/themes/') && !url.endsWith('.json') && !url.endsWith('.xml');
     });
 };
 

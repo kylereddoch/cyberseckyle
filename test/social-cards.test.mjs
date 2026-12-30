@@ -8,9 +8,13 @@ import sharp from 'sharp';
 import * as meta from '../src/_data/meta.js';
 import { slugifyString } from '../src/_config/filters/slugify.js';
 import { svgToJpeg } from '../src/_config/events/svg-to-jpeg.js';
+import { articleImageUrl } from '../src/_config/filters/feed-image.js';
+import { designFor, renderPostCard, renderSiteCard } from '../src/_config/og/cards.js';
+import { highlightFor } from '../src/_config/og/typography.js';
 
 const env = new nunjucks.Environment(new nunjucks.FileSystemLoader('src/_includes'), { autoescape: true });
 env.addFilter('slugify', slugifyString);
+env.addFilter('articleImageUrl', articleImageUrl);
 env.addFilter('metaDescription', value => String(value || ''));
 env.addFilter('absoluteUrl', (value, base) => new URL(value, base).href);
 env.addFilter('url', value => value);
@@ -60,6 +64,61 @@ test('ordinary pages keep the site fallback and do not emit unconfigured video m
   const html = render({ layout: 'page' });
   assert.equal(value(html, 'twitter:image'), new URL(meta.opengraph_default, meta.url).href);
   assert.doesNotMatch(html, /(?:og:video|twitter:player)/);
+});
+
+test('themed home links share a single search canonical and carry distinct static cards', async () => {
+  const images = new Set();
+  for (const design of meta.ogDesigns) {
+    const homeVariant = design === 'after-hours' ? 'default' : design;
+    const url = homeVariant === 'default' ? '/' : `/themes/${design}/`;
+    const html = render({layout: 'base', homeVariant, page: {url}});
+    assert.ok(html.includes(`rel="canonical" href="${meta.url}/"`));
+    assert.equal(value(html, 'og:url'), meta.url + url);
+    assert.equal(value(html, 'og:image'), meta.url + meta.ogDefaults[design]);
+    assert.equal(value(html, 'twitter:image'), value(html, 'og:image'));
+    images.add(value(html, 'og:image'));
+    const svg = await renderSiteCard(design);
+    assert.ok(svg.includes('Kyle Reddoch — CybersecKyle — cybersecurity · it · msp — kylereddoch.me'));
+    const {info} = await sharp(Buffer.from(svg)).jpeg().toBuffer({resolveWithObject: true});
+    assert.deepEqual([info.width, info.height], [1200, 630]);
+  }
+  assert.equal(images.size, 3);
+});
+
+test('post preview URL and search canonical stay tied to the post', () => {
+  for (const ogStyle of meta.ogDesigns) {
+    const html = render({ogStyle, featuredImage: '/assets/images/business-domain-registrar-access-checklist.webp'});
+    assert.ok(html.includes(`rel="canonical" href="${meta.url}/blog/example/"`));
+    assert.equal(value(html, 'og:url'), meta.url + '/blog/example/');
+    assert.equal(value(html, 'og:image'), meta.url + '/assets/og-images/example-preview.jpeg');
+    assert.match(html, /\/img\/[A-Za-z0-9_-]+-960\.jpeg/);
+  }
+});
+
+test('series, security, development and personal entries choose a design without browser state', () => {
+  const design = (tags, extra = {}) => designFor({title: 'Example', tags, layout: 'post', ...extra});
+  assert.equal(design(['cybersecurity', 'macos']), 'after-hours');
+  assert.equal(design(['security-signal-weekly']), 'after-hours');
+  assert.equal(design(['weeklynotes', 'macos']), 'journal');
+  assert.equal(design(['notes'], {layout: 'note'}), 'journal');
+  assert.equal(design(['personal']), 'journal');
+  assert.equal(design(['eleventy']), 'classic-mac');
+  assert.equal(design(['apple'], {title: 'My MacBook'}), 'classic-mac');
+  assert.equal(design([], {ogStyle: 'journal'}), 'journal');
+  assert.equal(design([]), 'after-hours');
+});
+
+test('highlights respect front matter and sentence or series boundaries', async () => {
+  const title = 'Your Business Pays for the Domain. Who Controls It?';
+  assert.equal(highlightFor(title), 'Who Controls It?');
+  assert.equal(highlightFor(title, 'Your Business'), 'Your Business');
+  assert.equal(highlightFor(title, false), '');
+  assert.equal(highlightFor('Who Controls It?'), '');
+  assert.equal(highlightFor('Security Signal Weekly: December 19-25, 2026'), 'December 19-25, 2026');
+  assert.equal(highlightFor('An Update (Weeks 51 & 52, 2026)'), '(Weeks 51 & 52, 2026)');
+  const svg = await renderPostCard({date: '2026-12-31T02:00:00Z', data: {title, ogHighlight: 'Your Business'}});
+  assert.equal(svg.match(/fill="#d3b4ff"/g).length, 2);
+  assert.match(svg, /12 \/ 30 \/ 2026/);
 });
 test('a changed SVG replaces an existing JPEG in the selected build output', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'cyberseckyle-og-test-'));

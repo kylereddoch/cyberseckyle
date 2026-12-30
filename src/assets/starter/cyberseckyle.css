@@ -209,7 +209,7 @@
 .site-brand__logo {
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 0.75rem;
+  border-radius: 50%;
   object-fit: cover;
   flex: none;
 }
@@ -1150,13 +1150,64 @@ body > footer > .container {
   }
 }
 
+.author-card {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: .5rem 1.5rem;
+  margin-block-start: 3rem;
+  padding: 1.5rem 1.75rem .8rem;
+  background: var(--surface);
+  border-radius: .75rem;
+  color: var(--text);
+}
+
+.author-card__portrait {
+  grid-row: 1 / 3;
+  align-self: center;
+}
 .author-card__avatar {
-  width: 7rem;
-  height: 4rem;
-  object-fit: contain;
-  flex: none;
-  background: rgba(15, 23, 42, 0.08);
-  padding: 0.2rem;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--link);
+}
+
+.author-card__identity, .author-card__links, .author-card__links > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem 1rem;
+}
+
+.author-card__identity { align-self: end; color: var(--reading-muted); }
+#main .author-card h2 { margin: 0; font-size: 1.65rem; line-height: 1.15; }
+#main .author-card h2 a { color: var(--accent); }
+.author-card p { margin: 0; line-height: 1.5; }
+.author-card__links {
+  grid-column: 1 / -1;
+  margin-top: .75rem;
+  padding-top: .4rem;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+.author-card__links > div { margin-inline-start: auto; }
+#main .author-card a { color: var(--link); text-underline-offset: .2em; }
+.author-card__links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
+.author-card a:is(:focus-visible, :hover) { text-decoration: underline; }
+[data-design="classic-mac"] :is(.author-card, .author-card__avatar, .site-brand__logo) {
+  border-radius: 0;
+  border: 1px solid var(--text);
+  box-shadow: 2px 2px var(--text);
+}
+
+@media (max-width: 39rem) {
+  .author-card { padding: 1.25rem 1rem .65rem; grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; }
+  .author-card__portrait { grid-row: 1; }
+  .author-card__identity { align-self: center; }
+  #main .author-card h2 { font-size: 1.35rem; }
+  .author-card p { grid-column: 1 / -1; }
+  .author-card__links { margin-top: 0; }
+  .author-card__links > div { margin-inline-start: 0; }
 }
 
 .post-newsletter-callout {
@@ -3561,7 +3612,7 @@ body > footer :is(.text-gray-500, .text-gray-600) {
 
 [data-design="after-hours"] .home-bio .p-summary {
   margin: 1.5rem 0 2rem;
-  max-width: 71ch;
+  max-width: none;
   font-size: 1.31rem;
 }
 
@@ -3607,9 +3658,9 @@ body > footer :is(.text-gray-500, .text-gray-600) {
 }
 
 .portrait img {
-  width: 410%;
-  max-width: none;
-  transform: translate(-27.07%, -24.92%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 [data-design="journal"] .site-title {

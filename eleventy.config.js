@@ -38,6 +38,7 @@ import {
   tagList
 } from './src/_config/collections.js';
 import {homeHighlights} from './src/_config/home-highlights.js';
+import {renderPostCard, renderSiteCard} from './src/_config/og/cards.js';
 import events from './src/_config/events.js';
 import filters from './src/_config/filters.js';
 import dateFilters from './src/_config/filters/oldpost.js';
@@ -275,7 +276,7 @@ export default async function (eleventyConfig) {
     await buildAllJs();
   });
 
-  eleventyConfig.addWatchTarget('./src/assets/**/*.{css,js,svg,png,jpeg,gif}');
+  eleventyConfig.addWatchTarget('./src/assets/**/*.{css,js,svg,png,jpg,jpeg,webp,gif}');
   eleventyConfig.addWatchTarget('./src/_includes/**/*.{webc}');
 
   // --------------------- layout aliases
@@ -618,6 +619,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('homeHighlights', homeHighlights);
   eleventyConfig.addFilter('metaDescription', filters.metaDescription);
   eleventyConfig.addAsyncFilter('feedImage', filters.feedImage);
+  eleventyConfig.addFilter('articleImageUrl', filters.articleImageUrl);
   eleventyConfig.addFilter('cdata', filters.cdata);
   eleventyConfig.addFilter('splitlines', filters.splitlines);
   eleventyConfig.addFilter('striptags', filters.striptags);
@@ -680,6 +682,8 @@ export default async function (eleventyConfig) {
 
   // --------------------- Shortcodes
   eleventyConfig.addShortcode('svg', shortcodes.svgShortcode);
+  eleventyConfig.addNunjucksAsyncShortcode('postCard', renderPostCard);
+  eleventyConfig.addNunjucksAsyncShortcode('siteCard', renderSiteCard);
   eleventyConfig.addShortcode('image', shortcodes.imageShortcode);
   eleventyConfig.addShortcode('year', () => `${new Date().getFullYear()}`);
 
@@ -732,6 +736,7 @@ export default async function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({
     "src/assets/images/logo.png": "assets/images/logo.png",
+    "src/assets/images/kyle-reddoch.jpg": "assets/images/kyle-reddoch.jpg",
     "src/assets/images/cyberseckyle-logo-square.png": "assets/images/cyberseckyle-logo-square.png"
   });
 

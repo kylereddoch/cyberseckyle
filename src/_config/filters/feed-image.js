@@ -19,13 +19,25 @@ const sourceImagePath = imagePath => {
   return imagePath.startsWith('./src') ? imagePath : `./src${imagePath}`;
 };
 
-const transformedImageUrl = async imagePath => {
-  const metadata = await Image(sourceImagePath(imagePath), {
-    formats: ['webp', 'jpeg'],
-    widths: ['auto'],
-    urlPath: '/img/',
-    outputDir: './dist/img/'
+const imageOptions = {
+  formats: ['webp', 'jpeg'],
+  widths: ['auto'],
+  urlPath: '/img/',
+  outputDir: './dist/img/'
+};
+
+// Match Eleventy's rendered <picture> rather than linking an unpublished source.
+// Keep these widths in sync with post.njk. Notes use the transform default.
+export const articleImageUrl = (imagePath, layout) => {
+  if (!imagePath?.startsWith('/assets/images/')) return imagePath;
+  const metadata = Image.statsSync(sourceImagePath(imagePath), {
+    ...imageOptions, widths: layout === 'post' ? [480, 768, 960] : ['auto']
   });
+  return metadata.jpeg?.at(-1)?.url || imagePath;
+};
+
+const transformedImageUrl = async imagePath => {
+  const metadata = await Image(sourceImagePath(imagePath), imageOptions);
 
   return metadata.jpeg?.[0]?.url || metadata.webp?.[0]?.url || imagePath;
 };
@@ -33,7 +45,7 @@ const transformedImageUrl = async imagePath => {
 export const feedImage = async (post, meta = {}) => {
   const data = post?.data || {};
   const heroImage = data.featuredImage || data.featured_image;
-  const defaultImage = meta.opengraph_default || '/assets/images/template/opengraph-default.jpg';
+  const defaultImage = meta.ogDefaults?.[data.ogStyle] || meta.opengraph_default || '/assets/og-images/site-after-hours.jpeg';
   const defaultAlt = meta.opengraph_default_alt || meta.siteDescription || '';
 
   if (heroImage) {

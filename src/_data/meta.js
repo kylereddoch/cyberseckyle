@@ -9,7 +9,7 @@ export const lang = 'en';
 export const skipContent = 'Skip to content';
 export const author = {
   name: 'Kyle Reddoch', // i.e. Lene Saile - page / blog author's name. Must be set.
-  avatar: '/assets/images/logo.png', // path to the author's avatar. In this case just using a favicon.
+  avatar: '/assets/images/kyle-reddoch.jpg',
   email: 'kyle@kylereddoch.me', // i.e. email of the author
   website: 'https://www.kylereddoch.me', // i.e. https.://www.lenesaile.com - the personal site of the author
   fediverse: '@cyberseckyle@infosec.exchange' // used for highlighting journalism on the fediverse. Can be Mastodon, Flipboard, Threads, WordPress (with the ActivityPub plugin installed), PeerTube, Pixelfed, etc. https://blog.joinmastodon.org/2024/07/highlighting-journalism-on-mastodon/
@@ -33,12 +33,14 @@ export const analytics = {
     publicId: process.env.TINYLYTICS_PUBLIC_ID || 'wgrU27nAtwqvZpx9zZwe'
   }
 };
-export const pathToSvgLogo = '/favicon.svg'; // used for favicon generation
 export const themeColor = '#cba6f7'; // used in manifest, for example primary color value
 export const themeDark = '#1e1e2e'; // used for meta tag theme-color, if dark colors are prefered. best use value set for dark bg
-export const opengraph_default = '/assets/images/template/opengraph-default.jpg'; // fallback/default meta image
-export const opengraph_default_alt =
-  "CybersecKyle is the personal site of Kyle Reddoch, a cybersecurity expert and IT professional sharing practical guides, incident lessons, everyday defense tips, and more."; // alt text for default meta image"
+export const ogDesigns = ['after-hours', 'journal', 'classic-mac'];
+export const ogDefaults = Object.fromEntries(ogDesigns.map(design => [
+  design, `/assets/og-images/site-${design}.jpeg`
+]));
+export const opengraph_default = ogDefaults['after-hours'];
+export const opengraph_default_alt = 'Kyle Reddoch, CybersecKyle — cybersecurity · it · msp — kylereddoch.me';
 export const blog = {
   // RSS feed
   name: 'CybersecKyle',

@@ -4,7 +4,7 @@ permalink: "/about/"
 title: You are Reading About Me
 description: I am Kyle “CybersecKyle” Reddoch, a cybersecurity expert, MSP professional, and all around tech nerd. This site is my home base for sharing practical guides, incident lessons, and everyday defense tips.
 ---
-{% from "partials/icons.njk" import icon %}
+{% from "partials/author-card.njk" import authorCard %}
 
 <article class="mx-auto max-w-3xl">
   <h1 class="text-3xl font-bold mb-6">{{ title }}</h1>
@@ -104,26 +104,5 @@ description: I am Kyle “CybersecKyle” Reddoch, a cybersecurity expert, MSP p
     </blockquote>
   </div>
 
-  <section class="h-card rounded-lg bg-gray-50 dark:bg-gray-800 p-6 mt-12">
-    <img class="u-photo h-24 w-24 rounded-2xl object-cover" src="{{ meta.author.avatar }}" alt="{{ meta.author.name }}" />
-    <h2 class="p-name text-2xl font-bold mt-4">{{ meta.author.name }}</h2>
-    <p class="p-note mt-2 text-gray-600 dark:text-gray-400">I am a cybersecurity expert and IT professional who writes as CybersecKyle. I share day-to-day security and MSP work on Mastodon and publish tools and experiments on GitHub.</p>
-    <div class="contact-info mt-4 flex flex-wrap gap-4 items-center">
-      <a class="u-url inline-flex items-center gap-1" href="{{ meta.url }}" rel="me">
-        {{ icon('link','w-4 h-4') }} <span>{{ meta.url | replace('https://', '') | replace('http://', '') }}</span>
-      </a>
-      <a class="u-email inline-flex items-center gap-1" href="mailto:{{ meta.author.email }}">
-        {{ icon('mail','w-4 h-4') }} <span>{{ meta.author.email }}</span>
-      </a>
-      <a class="u-url inline-flex items-center gap-1" rel="me" href="https://infosec.exchange/@cyberseckyle">
-        {{ icon('mastodon','w-4 h-4') }} <span>Mastodon</span>
-      </a>
-      <a class="u-url inline-flex items-center gap-1" rel="me" href="https://github.com/kylereddoch">
-        {{ icon('github','w-4 h-4') }} <span>GitHub</span>
-      </a>
-      <a class="u-url inline-flex items-center gap-1" rel="me" href="https://www.linkedin.com/in/kylereddoch/">
-        {{ icon('linkedin','w-4 h-4') }} <span>LinkedIn</span>
-      </a>
-    </div>
-  </section>
+  {{ authorCard(meta, personal, true) }}
 </article>

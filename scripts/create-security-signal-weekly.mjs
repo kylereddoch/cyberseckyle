@@ -226,6 +226,7 @@ function renderPost(data, date, dateRange) {
     '---',
     `date: ${date}`,
     `title: ${yamlString(title)}`,
+    ...(title.includes(dateRange) ? [`ogHighlight: ${yamlString(dateRange)}`] : []),
     `description: ${yamlString(description)}`,
     `featuredImage: ${data.featuredImage || defaultImage}`,
     `featuredImageAlt: ${yamlString(data.featuredImageAlt || defaultImageAlt)}`,

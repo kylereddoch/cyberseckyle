@@ -12,8 +12,9 @@
 <meta name="description" content="{{ metaDescription | trim | escape }}" />
 <meta name="theme-color" content="{{ meta.themeDark }}" media="(prefers-color-scheme: dark)" />
 <!-- Search Engines -->
-<meta name="robots" content="{% if draft %}noindex,nofollow{% else %}index,follow{% endif %}" />
-<meta name="googlebot" content="{% if draft %}noindex,nofollow{% else %}index,follow{% endif %}" />
+{% set robots = 'noindex,nofollow' if draft else 'index,follow' %}
+<meta name="robots" content="{{ robots }}" />
+<meta name="googlebot" content="{{ robots }}" />
 <!-- Made with Eleventy! -->
 <meta name="generator" content="{{ eleventy.generator }}" />
 <!-- Disable automatic detection and formatting of possible phone numbers -->
@@ -21,8 +22,9 @@
 <meta name="color-scheme" content="dark light" />
 <!-- activates page transitions -->
 <meta name="view-transition" content="same-origin" />
-<!-- Helps prevent duplicate content issues -->
-<link rel="canonical" href="{{ meta.url }}{{ page.url }}" />
+{# All home designs share a search canonical. og:url identifies the design actually shared. #}
+{% set canonicalPath = '/' if homeVariant else page.url %}
+<link rel="canonical" href="{{ meta.url }}{{ canonicalPath }}" />
 <!-- Links to information about the author(s) of the document -->
 <link rel="author" href="humans.txt" />
 
@@ -47,6 +49,7 @@
 {% set detailSocialImage = (featuredImage or featured_image) if layout == 'project' or layout == 'app' else '' %}
 {% set detailSocialImageAlt = featuredImageAlt or featured_image_alt or alt or title %}
 
+{% set defaultDesign = homeVariant if homeVariant in meta.ogDesigns else ogStyle %}
 {% if detailSocialImage %}
   {% set socialImage = detailSocialImage | absoluteUrl(meta.url) %}
   {% set socialImageAlt = detailSocialImageAlt %}
@@ -54,7 +57,7 @@
   {% set socialImage = meta.url ~ '/assets/og-images/' ~ (slug or title | slugify) ~ '-preview.jpeg' %}
   {% set socialImageAlt = title %}
 {% else %}
-  {% set socialImage = meta.opengraph_default | absoluteUrl(meta.url) %}
+  {% set socialImage = (meta.ogDefaults[defaultDesign] or meta.opengraph_default) | absoluteUrl(meta.url) %}
   {% set socialImageAlt = meta.opengraph_default_alt %}
 {% endif %}
 
@@ -64,7 +67,7 @@
 <meta property="og:title" content="{{ metaTitle | escape }}" />
 <meta property="og:image" content="{{ socialImage | trim | escape }}" />
 <meta property="og:image:alt" content="{{ socialImageAlt | trim | escape }}" />
-{% if isPostLike %}
+{% if not detailSocialImage %}
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />

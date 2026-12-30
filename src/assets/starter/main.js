@@ -165,6 +165,19 @@
   const designs = document.querySelectorAll('[data-design-choice]');
   const applyDesign = design => {
     document.documentElement.dataset.design = design;
+    // Only the home variants have a corresponding static URL for each design.
+    // Keep article URLs and their content-selected previews unchanged.
+    if (document.documentElement.dataset.homeVariant) {
+      const url = new URL(location.href);
+      url.pathname = design === 'after-hours' ? '/' : `/themes/${design}/`;
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+      const ogUrl = document.querySelector('meta[property="og:url"]');
+      const href = new URL(url.pathname, ogUrl.content).href;
+      ogUrl.content = href;
+      for (const tag of document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]')) {
+        tag.content = new URL(`/assets/og-images/site-${design}.jpeg`, href).href;
+      }
+    }
     designs.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.designChoice === design)));
     // Keep the pre-paint decision in base.njk in sync. Only the mode button saves a color choice.
     const saved = getPreference('theme');
