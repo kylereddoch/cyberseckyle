@@ -24,6 +24,8 @@ social:
       {url}
 
       #NowPage #IndieWeb
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117876869436163607}, x: {url: https://twitter.com/thecyberseckyle/status/2138353958783447461, buffer_id: 6b3558ee066df54c82aacfe0}}
+publishedAt: "2026-12-30T19:18:06.075Z"
 ---
 
 On [August 27](/blog/august-2026/), I told y’all I’d finally gotten my degree hung up on the wall in my office.
