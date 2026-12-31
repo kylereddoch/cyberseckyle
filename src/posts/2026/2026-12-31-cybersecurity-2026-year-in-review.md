@@ -42,6 +42,8 @@ social:
       {url}
 
       #Cybersecurity #Networking #ITOperations
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117882865530230049}, x: {url: https://twitter.com/thecyberseckyle/status/2138737708654575943, buffer_id: 6b36be5357624d7ef76433d5}, linkedin: {url: https://www.linkedin.com/feed/update/urn:li:share:7544503496151138304, buffer_id: 6b36be56897ea2906645864b}}
+publishedAt: "2026-12-31T20:42:59.209Z"
 ---
 
 In the first six months of 2026, VulnCheck added [495 vulnerabilities](https://www.vulncheck.com/blog/state-of-exploitation-1h-2026) to its list of software flaws somebody had actually exploited. In November alone it added **444**.
