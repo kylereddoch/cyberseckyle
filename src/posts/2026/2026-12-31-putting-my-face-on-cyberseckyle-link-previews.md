@@ -30,6 +30,8 @@ social:
       Eleventy now picks one of three link preview designs based on what I’m writing about. I choose which words to highlight in the title.
 
       {url}
+  posts: {mastodon: {url: https://infosec.exchange/@cyberseckyle/117881834450499049}, x: {url: https://twitter.com/thecyberseckyle/status/2138671721821433974, buffer_id: 6b3680df5ba8f613238c203f}}
+publishedAt: "2026-12-31T16:20:46.181Z"
 ---
 
 There are nine words in the title of [yesterday’s post about domain names](/blog/business-domain-registrar-access-checklist/). The three I wanted to keep together were **Who Controls It?**
